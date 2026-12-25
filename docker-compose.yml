@@ -1,0 +1,103 @@
+# Base seule (développement)  : docker compose up -d db
+# Application complète        : docker compose build api && docker compose --profile app up -d
+# Avec le LLM sur GPU         : docker compose --profile app --profile gpu up -d
+# (Une seule image pour tous les services : construire plusieurs services à la fois échoue
+#  quand le chemin du projet contient un caractère non ASCII, comme le tiret long de ce dossier.)
+name: support-ai
+
+x-app: &app
+  image: support-ai-app:latest
+  pull_policy: never
+  env_file: .env
+  environment: &app-env
+    DATABASE_URL: postgresql://support:${POSTGRES_PASSWORD:-support}@db:5432/support
+    LLM_BASE_URL: http://vllm:8000/v1
+    LOCAL_CORPUS_DIR: /app/data/corpus
+  volumes:
+    - ./data:/app/data
+    - ./models:/models:ro
+  networks: [internal, egress]
+  depends_on:
+    db: { condition: service_healthy }
+  restart: unless-stopped
+
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: support
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-support}
+      POSTGRES_DB: support
+    ports: ["127.0.0.1:5440:5432"]
+    volumes: [db-data:/var/lib/postgresql/data]
+    networks: [internal, egress]
+    shm_size: 512mb
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U support -d support]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  init:
+    <<: *app
+    profiles: [app]
+    command: [supportai, init-db]
+    restart: "no"
+
+  api:
+    <<: *app
+    build:
+      context: .
+      args:
+        EXTRAS: ${APP_EXTRAS:-}        # "[ml]" pour Docling et BGE-M3
+    profiles: [app]
+    command: [supportai, serve, --host, 0.0.0.0]
+    ports: ["127.0.0.1:8787:8787"]
+    depends_on:
+      init: { condition: service_completed_successfully }
+
+  worker:
+    <<: *app
+    profiles: [app]
+    command: [supportai, worker]
+    environment:
+      <<: *app-env
+      HF_HOME: /models
+    depends_on:
+      init: { condition: service_completed_successfully }
+
+  # Le LLM est sur un réseau sans accès Internet : même compromis, il ne peut rien envoyer dehors.
+  # Prévoir 16 Go de VRAM (poids FP8 : environ 9 à 10 Go, plus le cache KV).
+  vllm:
+    image: vllm/vllm-openai:v0.35.0
+    profiles: [gpu]
+    command:
+      - --model=mistralai/Ministral-3-8B-Instruct-2512
+      - --tokenizer_mode=mistral
+      - --config_format=mistral
+      - --load_format=mistral
+      - --enable-auto-tool-choice
+      - --tool-call-parser=mistral
+      - --max-model-len=24576
+      - --gpu-memory-utilization=0.88
+      - --limit-mm-per-prompt={"image":0}
+    environment:
+      HF_HOME: /models
+      HF_HUB_OFFLINE: "1"
+      VLLM_NO_USAGE_STATS: "1"
+      DO_NOT_TRACK: "1"
+    volumes: [./models:/models]
+    networks: [internal]
+    ipc: host
+    deploy:
+      resources:
+        reservations:
+          devices: [{ driver: nvidia, count: 1, capabilities: [gpu] }]
+    restart: unless-stopped
+
+networks:
+  internal: { internal: true }
+  egress: {}
+
+volumes:
+  db-data:

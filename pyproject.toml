@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "support-ai"
+version = "0.1.0"
+description = "Assistant de support technique pour la maintenance industrielle (Zendesk, SharePoint, RAG hybride, LLM local)"
+requires-python = ">=3.11"
+dependencies = [
+    "azure-identity>=1.19",
+    "fastapi>=0.115",
+    "httpx>=0.27",
+    "langgraph>=1.0",
+    "langgraph-checkpoint-postgres>=3.0",
+    "numpy>=1.26",
+    "openai>=1.60",
+    "pgvector>=0.3.6",
+    "psycopg[binary,pool]>=3.2",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.6",
+    "pypdf>=5.1",
+    "pyyaml>=6.0",
+    "typer>=0.15",
+    "uvicorn[standard]>=0.32",
+]
+
+[project.optional-dependencies]
+# Lourd (PyTorch) : à installer seulement quand on passe aux vrais modèles.
+ml = ["docling>=2.60", "sentence-transformers>=3.3"]
+eval = ["pyarrow>=18"]
+dev = ["pytest>=8.3", "pytest-xdist>=3.6", "respx>=0.22", "ruff>=0.8", "pyarrow>=18"]
+
+[project.scripts]
+supportai = "support_ai.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+support_ai = ["api/*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["db: nécessite PostgreSQL + pgvector (TEST_DATABASE_URL)"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM"]
+ignore = ["B008", "S608", "E501"]  # E501 : laissé au formateur
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S105", "S106"]

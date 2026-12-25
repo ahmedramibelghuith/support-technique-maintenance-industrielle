@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relecture des réponses</title>
+<style>
+  :root { color-scheme: light dark; --bg:#f6f7f8; --panel:#fff; --ink:#1b2126; --muted:#5d6972; --line:#d8dee2; --accent:#0b6e6e; --warn:#8a4b00; --warnbg:#fff3df; --stop:#a01c1c; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#14181b; --panel:#1d2327; --ink:#e6eaec; --muted:#9aa7af; --line:#343d43; --accent:#4fbcbc; --warn:#f0b866; --warnbg:#3a2c14; --stop:#ff8d8d; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 system-ui, sans-serif; background:var(--bg); color:var(--ink); }
+  header { display:flex; gap:12px; align-items:center; padding:12px 20px; background:var(--panel); border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  h1 { font-size:17px; margin:0 auto 0 0; }
+  h2 { font-size:18px; margin:0 0 4px; } h3 { font-size:14px; margin:20px 0 6px; }
+  main { display:grid; grid-template-columns:minmax(240px,320px) minmax(0,1fr); min-height:calc(100vh - 60px); }
+  @media (max-width:760px) { main { grid-template-columns:minmax(0,1fr); } }
+  #list { border-right:1px solid var(--line); }
+  #list button { display:block; width:100%; text-align:left; border:0; border-bottom:1px solid var(--line); border-radius:0; background:none; padding:12px 20px; }
+  #list button[aria-current=true] { background:var(--panel); box-shadow:inset 3px 0 var(--accent); }
+  #detail { padding:20px; max-width:900px; }
+  .muted { color:var(--muted); font-size:13px; }
+  .box { background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:12px; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .warn { background:var(--warnbg); color:var(--warn); border-radius:6px; padding:8px 12px; margin:8px 0; }
+  .stop { color:var(--stop); font-weight:600; }
+  textarea { width:100%; min-height:220px; } textarea, input { font:inherit; color:inherit; background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:8px; }
+  button { font:inherit; color:inherit; background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:8px 14px; cursor:pointer; }
+  button.primary { background:var(--accent); border-color:var(--accent); color:var(--bg); } button:disabled { opacity:.5; cursor:not-allowed; }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .actions { display:flex; gap:8px; margin:12px 0; flex-wrap:wrap; }
+  details { margin:6px 0; } summary { cursor:pointer; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Relecture des réponses</h1>
+  <label>Jeton <input id="token" type="password" autocomplete="off"></label>
+  <button id="refresh">Actualiser</button>
+</header>
+<main>
+  <nav id="list" aria-label="Relectures en attente"></nav>
+  <section id="detail" aria-live="polite"><p class="muted">Saisissez votre jeton, puis choisissez un ticket.</p></section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+$("token").value = sessionStorage.getItem("token") || "";
+// Tout passe par textContent : le texte des tickets n'est jamais interprété comme du HTML.
+function el(tag, props = {}, ...children) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children.filter(c => c !== null && c !== undefined));
+  return node;
+}
+async function api(path, options = {}) {
+  const response = await fetch(path, {...options, headers: {"Authorization": "Bearer " + $("token").value, "Content-Type": "application/json"}});
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const d = data.detail;
+    throw new Error(typeof d === "string" ? d : d?.message ? d.message + (d.findings || []).map(f => `\n${f.kind} : ${f.excerpt}`).join("") : "Erreur " + response.status);
+  }
+  return data;
+}
+async function refresh() {
+  sessionStorage.setItem("token", $("token").value);
+  try {
+    const items = await api("/api/reviews");
+    $("list").replaceChildren(...(items.length ? items.map(r => {
+      const b = el("button", {onclick: () => open(r.id, b)},
+        el("div", {textContent: r.subject || "(sans objet)"}),
+        el("div", {className: "muted", textContent: `n° ${r.ticket_id}, ${r.level}` + (r.warnings ? `, ${r.warnings} alerte(s)` : "")}));
+      if (r.level === "HUMAN" || r.blocked) b.firstChild.className = "stop";
+      return b;
+    }) : [el("p", {className: "muted", style: "padding:12px 20px", textContent: "Aucune relecture en attente."})]));
+  } catch (e) { $("detail").replaceChildren(el("p", {className: "stop", textContent: e.message})); }
+}
+async function open(id, button) {
+  document.querySelectorAll("#list button").forEach(b => b.setAttribute("aria-current", b === button));
+  let r;
+  try { r = await api("/api/reviews/" + id); } catch (e) { return $("detail").replaceChildren(el("p", {className: "stop", textContent: e.message})); }
+  const p = r.payload, cited = new Set(p.draft.citations);
+  const text = el("textarea", {value: p.text, id: "answer"});
+  const message = el("p", {className: "stop", style: "white-space:pre-wrap"});
+  const send = action => async () => {
+    message.textContent = "";
+    try {
+      await api(`/api/reviews/${id}/decision`, {method: "POST", body: JSON.stringify({action, final_text: action === "edit" ? text.value : null})});
+      $("detail").replaceChildren(el("p", {textContent: action === "reject" ? "Brouillon rejeté." : "Réponse validée, envoi en cours."}));
+      refresh();
+    } catch (e) { message.textContent = e.message; }
+  };
+  const approve = el("button", {className: "primary", textContent: "Valider et envoyer"});
+  const update = () => {
+    const edited = text.value !== p.text;
+    approve.textContent = edited ? "Envoyer la version modifiée" : "Valider et envoyer";
+    approve.disabled = !text.value.trim() || (!edited && p.blocked);
+    approve.onclick = send(edited ? "edit" : "approve");
+  };
+  text.oninput = update; update();
+  $("detail").replaceChildren(
+    el("h2", {textContent: p.ticket.subject || "(sans objet)"}),
+    el("p", {className: "muted", textContent: `Ticket ${r.ticket_id}, niveau ${r.level}, règle ${p.route.rule} (${p.route.reasons.join(", ")}). Généré par : ${p.draft.generated_by}`}),
+    ...p.warnings.map(w => el("div", {className: "warn", textContent: w})),
+    ...(p.findings.length ? [el("div", {className: "warn", textContent: "Filtre sortant : " + p.findings.map(f => `${f.kind} (${f.action === "block" ? "bloqué" : "masqué"})`).join(", ")})] : []),
+    el("h3", {textContent: "Message du client"}), el("div", {className: "box", textContent: p.ticket.body}),
+    el("h3", {}, el("label", {htmlFor: "answer", textContent: "Réponse"})), text, message,
+    el("div", {className: "actions"}, approve, el("button", {textContent: "Rejeter", onclick: send("reject")})),
+    el("h3", {textContent: "Passages consultés"}),
+    ...(p.passages || []).map((s, i) => el("details", {open: cited.has("P" + (i + 1))},
+      el("summary", {textContent: `P${i + 1}${cited.has("P" + (i + 1)) ? " (cité)" : ""} : ${s.document_name}${s.page_start ? ", p. " + s.page_start : ""}`}),
+      el("div", {className: "box", textContent: s.content}))));
+}
+$("refresh").onclick = refresh;
+$("token").onchange = refresh;
+if ($("token").value) refresh();
+</script>
+</body>
+</html>

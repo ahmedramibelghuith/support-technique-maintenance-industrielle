@@ -1,0 +1,111 @@
+# Niveau N1. Motifs : expressions régulières sur le texte en minuscules, sans accents.
+# Une macro ne part que si elle est la seule à correspondre, sans code défaut ni panne décrite.
+- id: demande_notice
+  title: Demande de notice ou de manuel
+  any:
+    - "(envoyer|transmettre|fournir|obtenir|recevoir|recuperer|telecharger|besoin d[eu]).{0,40}(notice|manuel|documentation|mode d'emploi)"
+    - "(send|need|get|download).{0,40}(manual|user guide|datasheet)"
+  none: ["(panne|defaut|erreur|alarme|ne (marche|fonctionne|demarre)|fuite|fault|error|broken)"]
+  max_words: 60
+  tags: [macro_notice]
+  template: |
+    $greeting,
+
+    Nous avons bien reçu votre demande de documentation (ticket n° $ticket_id).
+
+    Pour vous transmettre la bonne version, merci de nous indiquer :
+    - la référence complète de l'équipement (plaque signalétique) ;
+    - le numéro de série ou l'année de fabrication ;
+    - la langue souhaitée.
+
+    Cordialement,
+    Le support technique
+
+- id: suivi_commande
+  title: Suivi de commande ou de livraison
+  any:
+    - "(ou en est|suivi|statut|etat|delai|date).{0,40}(commande|livraison|expedition|colis)"
+    - "(order|delivery|shipment) (status|tracking)"
+  none: ["(panne|defaut|erreur|alarme|casse|endommage)"]
+  max_words: 60
+  tags: [macro_commande]
+  template: |
+    $greeting,
+
+    Votre question sur le suivi de commande est bien enregistrée (ticket n° $ticket_id).
+
+    Merci de nous communiquer le numéro de commande figurant sur votre accusé de réception. Le service logistique reviendra vers vous avec la date d'expédition prévue.
+
+    Cordialement,
+    Le support technique
+
+- id: retour_garantie
+  title: Procédure de retour ou de garantie
+  any:
+    - "(retour|retourner|renvoyer|rma).{0,40}(piece|materiel|equipement|produit|garantie|variateur|moteur|pompe)"
+    - "(procedure|demande|prise en charge).{0,20}(garantie|rma)"
+    - "sous garantie"
+  none: ["(comment (reparer|demonter)|couple de serrage)"]
+  max_words: 80
+  tags: [macro_garantie]
+  template: |
+    $greeting,
+
+    Pour ouvrir un dossier de retour (ticket n° $ticket_id), merci de nous transmettre :
+    - la référence et le numéro de série ;
+    - la date et le numéro de facture ;
+    - une description du dysfonctionnement et, si possible, des photos.
+
+    N'expédiez rien avant d'avoir reçu votre numéro de retour : il doit figurer sur le colis.
+
+    Cordialement,
+    Le support technique
+
+- id: demande_intervention
+  title: Demande d'intervention d'un technicien
+  any:
+    - "(envoyer|deplacement|passage|visite|intervention|faire venir).{0,30}(technicien|sur site)"
+    - "(planifier|programmer|prendre rendez-vous).{0,40}(maintenance|intervention|entretien|visite)"
+  none: ["(panne|defaut|erreur|alarme|arret de production|urgent)"]
+  max_words: 70
+  tags: [macro_intervention]
+  template: |
+    $greeting,
+
+    Votre demande d'intervention est enregistrée (ticket n° $ticket_id).
+
+    Pour la planifier, merci de préciser l'adresse du site, l'équipement concerné, vos créneaux et les conditions d'accès (plan de prévention, habilitations, EPI particuliers).
+
+    Cordialement,
+    Le support technique
+
+- id: declaration_ce
+  title: Déclaration CE ou certificat
+  any:
+    - "(declaration|certificat|attestation).{0,20}(ce\\b|conformite|etalonnage|atex)"
+  max_words: 60
+  tags: [macro_certificat]
+  template: |
+    $greeting,
+
+    Nous avons bien reçu votre demande de certificat (ticket n° $ticket_id). Merci de nous indiquer la référence et le numéro de série de chaque équipement concerné : le document est établi par numéro de série.
+
+    Cordialement,
+    Le support technique
+
+- id: acces_portail
+  title: Accès au portail client
+  any:
+    - "(mot de passe|identifiant|connexion|connecter|acces|compte).{0,40}(portail|espace client|site)"
+    - "(portail|espace client).{0,40}(mot de passe|connexion|connecter|acces|bloque)"
+  max_words: 60
+  tags: [macro_portail]
+  template: |
+    $greeting,
+
+    Vous pouvez réinitialiser votre accès depuis la page de connexion du portail client, avec le lien « Mot de passe oublié ». Le message de réinitialisation arrive en quelques minutes ; pensez à vérifier vos courriers indésirables.
+
+    Si le problème persiste, répondez à ce message sans jamais y indiquer votre mot de passe.
+
+    Cordialement,
+    Le support technique
