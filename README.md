@@ -1,25 +1,40 @@
 # Automatisation du support technique – Maintenance industrielle
 
-Assistant qui prépare les réponses aux tickets Zendesk à partir de notices techniques stockées dans SharePoint. Le LLM tourne en local et **aucune réponse ne part sans validation humaine**.
+**Français** | [English](README.en.md)
 
-```
-Zendesk ──webhook signé──► API ──► file PostgreSQL ──► worker
-                                                         │
-                         ┌───────────────────────────────┘
-                         ▼
-             routage déterministe (sans LLM)
-   ┌──────────┬──────────┴───────────┬─────────────────────┐
-sécurité   N1 macro   N2 recherche + 1 appel LLM   N3 agent LangGraph + outils
-   └──────────┴──────────┬───────────┴─────────────────────┘
-                         ▼
-     contrôles : citations, valeurs chiffrées, filtre sortant
-                         ▼
-        relecture humaine (graphe suspendu en base)
-                         ▼
-         filtre sortant à nouveau ──► réponse Zendesk
+## À propos
 
-SharePoint ──delta Graph──► Docling ──► découpage ──► BGE-M3 ──► PostgreSQL (pgvector + FTS)
-```
+Assistant qui prépare les réponses aux tickets Zendesk à partir de notices techniques stockées dans SharePoint. Le LLM est prévu pour tourner en local et **aucune réponse ne part sans validation humaine**.
+
+Projet personnel (septembre – décembre 2026). Toute la chaîne fonctionne de bout en bout avec des substituts légers. Les vrais modèles et les vrais services sont branchés mais **n'ont pas encore été exécutés** : voir les [limites connues](#limites-connues).
+
+## Architecture
+
+![Schéma de l'architecture : SharePoint et Zendesk dans le cloud, traitement en local](docs/architecture.fr.svg)
+
+1. Lecture des PDF modifiés dans SharePoint, par synchronisation delta.
+2. Extraction, découpage, calcul des vecteurs et indexation.
+3. Arrivée d'un ticket par webhook signé, puis mise en file d'attente.
+4. Recherche hybride dans les notices, par le routeur puis par l'agent.
+5. Rédaction du brouillon par le LLM, pour N2 et N3 seulement.
+6. Relecture par un technicien.
+7. Envoi de la réponse validée.
+
+### Routage des tickets
+
+![Schéma du routage : N1 réponse type, N2 recherche documentaire, N3 agent, ou expert humain](docs/routing.fr.svg)
+
+## Technologies
+
+| Domaine | Outils |
+|---|---|
+| Langage et API | Python 3.11+, FastAPI, Pydantic, Typer |
+| Agent | LangGraph, avec état enregistré dans PostgreSQL |
+| LLM | Ministral 3 8B servi par vLLM, sorties JSON Schema et appels d'outils typés |
+| Documents | Docling (extraction), BGE-M3 (vecteurs) |
+| Recherche | PostgreSQL 17, pgvector (HNSW), recherche plein texte, fusion RRF |
+| Intégrations | Microsoft Graph (SharePoint), Entra ID, API Zendesk |
+| Exécution et tests | Docker Compose, pytest, Ruff |
 
 ## Démarrer sans télécharger de modèle
 
@@ -128,3 +143,7 @@ Routage : 33 tickets sur 35 au niveau attendu, aucun ticket de sécurité manqu�
 - `pypdf` ne lit ni les tableaux ni les scans : ces PDF passent en `needs_ocr` et seront repris avec Docling.
 - Les noms de personnes ne sont pas détectés par le filtre sortant.
 - Les tickets restent dans les tables `reviews` et `checkpoints` : prévoir une durée de conservation (RGPD).
+
+## Licence
+
+Code sous [licence MIT](LICENSE). Elle ne couvre ni les manuels téléchargés, ni le jeu Industrial-Instruction (CC BY-NC 4.0), ni les modèles : aucun n'est inclus dans ce dépôt.

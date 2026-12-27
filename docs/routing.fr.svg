@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 730" width="1280" height="730" role="img" aria-labelledby="t d" font-family="'Segoe UI', Inter, Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title id="t">Le bon outil pour chaque ticket</title>
+<desc id="d">Routage : le routeur sans LLM envoie chaque ticket vers N1, N2, N3 ou un expert humain.</desc>
+<defs>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f7a99"/></marker>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94601a"/></marker>
+</defs>
+<rect x="0" y="0" width="1280" height="730" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="48" y="64" font-size="38" fill="#0f3d56" font-weight="700" text-anchor="start">Le bon outil pour chaque ticket</text>
+<text x="48" y="100" font-size="20" fill="#4a6472" font-weight="400" text-anchor="start">Trois niveaux d&#x27;assistance et un chemin d&#x27;exclusion</text>
+<rect x="48" y="312" width="176" height="124" rx="10" fill="#e9f2f8" stroke="#b9d3df" stroke-width="2"/>
+<text x="136.0" y="369.5" font-size="22" fill="#135a7a" font-weight="700" text-anchor="middle">Ticket</text>
+<text x="136.0" y="396.5" font-size="18" fill="#4a6472" font-weight="400" text-anchor="middle">Zendesk</text>
+<rect x="270" y="312" width="216" height="124" rx="10" fill="#e9f2f8" stroke="#b9d3df" stroke-width="2"/>
+<text x="378.0" y="357.0" font-size="22" fill="#135a7a" font-weight="700" text-anchor="middle">Routeur</text>
+<text x="378.0" y="384.0" font-size="18" fill="#4a6472" font-weight="400" text-anchor="middle">Règles métier</text>
+<text x="378.0" y="408.0" font-size="18" fill="#4a6472" font-weight="400" text-anchor="middle">sans LLM</text>
+<path d="M224 374 L270 374" fill="none" stroke="#2f7a99" stroke-width="2" marker-end="url(#b)"/>
+<rect x="560" y="504" width="560" height="100" rx="10" fill="#fcf3e4" stroke="#e6cfa6" stroke-width="2"/>
+<text x="606" y="567" font-size="32" fill="#94601a" font-weight="700" text-anchor="middle">!</text>
+<text x="660" y="548" font-size="25" fill="#94601a" font-weight="700" text-anchor="start">Expert humain</text>
+<text x="660" y="580" font-size="20" fill="#4a6472" font-weight="400" text-anchor="start">Sécurité des personnes  •  Aucune génération</text>
+<path d="M486 374 L523 374 L523 554 L560 554" fill="none" stroke="#94601a" stroke-width="2" marker-end="url(#a)"/>
+<rect x="560" y="382" width="560" height="100" rx="10" fill="#e9f2f8" stroke="#135a7a" stroke-width="2"/>
+<text x="606" y="445" font-size="32" fill="#135a7a" font-weight="700" text-anchor="middle">N3</text>
+<text x="660" y="426" font-size="25" fill="#0f3d56" font-weight="700" text-anchor="start">Agent LangGraph</text>
+<text x="660" y="458" font-size="20" fill="#4a6472" font-weight="400" text-anchor="start">Outils en lecture seule  •  LLM local</text>
+<path d="M486 374 L523 374 L523 432 L560 432" fill="none" stroke="#2f7a99" stroke-width="2" marker-end="url(#b)"/>
+<rect x="560" y="260" width="560" height="100" rx="10" fill="#f3f7fa" stroke="#b9d3df" stroke-width="2"/>
+<text x="606" y="323" font-size="32" fill="#135a7a" font-weight="700" text-anchor="middle">N2</text>
+<text x="660" y="304" font-size="25" fill="#0f3d56" font-weight="700" text-anchor="start">Recherche documentaire</text>
+<text x="660" y="336" font-size="20" fill="#4a6472" font-weight="400" text-anchor="start">Sources citées  •  1 appel LLM local</text>
+<path d="M486 374 L523 374 L523 310 L560 310" fill="none" stroke="#2f7a99" stroke-width="2" marker-end="url(#b)"/>
+<rect x="560" y="138" width="560" height="100" rx="10" fill="#f3f7fa" stroke="#b9d3df" stroke-width="2"/>
+<text x="606" y="201" font-size="32" fill="#135a7a" font-weight="700" text-anchor="middle">N1</text>
+<text x="660" y="182" font-size="25" fill="#0f3d56" font-weight="700" text-anchor="start">Réponse type</text>
+<text x="660" y="214" font-size="20" fill="#4a6472" font-weight="400" text-anchor="start">Macros versionnées  •  Sans LLM</text>
+<path d="M486 374 L523 374 L523 188 L560 188" fill="none" stroke="#2f7a99" stroke-width="2" marker-end="url(#b)"/>
+<path d="M1120 310 L1146 310 L1146 432 L1120 432" fill="none" stroke="#2f7a99" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#b)"/>
+<text x="1156" y="366" font-size="16" fill="#4a6472" font-weight="400" text-anchor="start">preuves</text>
+<text x="1156" y="387" font-size="16" fill="#4a6472" font-weight="400" text-anchor="start">insuffisantes</text>
+<text x="48" y="666" font-size="28" fill="#135a7a" font-weight="700" text-anchor="start">Jamais de LLM là où une règle fiable suffit.</text>
+<text x="48" y="700" font-size="20" fill="#4a6472" font-weight="400" text-anchor="start">Dans tous les cas, un humain valide avant l&#x27;envoi.</text>
+</svg>

@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 960" width="1600" height="960" role="img" aria-labelledby="t d" font-family="'Segoe UI', Inter, Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title id="t">Documents in the cloud, AI on-premises</title>
+<desc id="d">Architecture: SharePoint and Zendesk in the cloud; ingestion, index, routing, LLM, checks and review run locally.</desc>
+<defs>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f7a99"/></marker>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94601a"/></marker>
+</defs>
+<rect x="0" y="0" width="1600" height="960" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="56" y="62" font-size="38" fill="#0f3d56" font-weight="700" text-anchor="start">Documents in the cloud, AI on-premises</text>
+<rect x="54" y="92" width="1484" height="62" rx="10" fill="#e9f2f8" stroke="#b9d3df" stroke-width="2"/>
+<text x="796" y="118" font-size="22" fill="#135a7a" font-weight="700" text-anchor="middle">AZURE  |  Entra ID</text>
+<text x="796" y="143" font-size="17" fill="#4a6472" font-weight="400" text-anchor="middle">App registration limited to Sites.Selected, read-only</text>
+<rect x="54" y="172" width="264" height="676" rx="24" fill="#f3f7fa" stroke="#b9d3df" stroke-width="2"/>
+<text x="186" y="204" font-size="18" fill="#0f3d56" font-weight="700" text-anchor="middle">EXISTING TOOLS</text>
+<rect x="350" y="172" width="1188" height="676" rx="24" fill="#f3f7fa" stroke="#135a7a" stroke-width="2"/>
+<text x="944" y="204" font-size="20" fill="#135a7a" font-weight="700" text-anchor="middle">LOCAL INFRASTRUCTURE</text>
+<rect x="74" y="226" width="220" height="92" rx="10" fill="#ffffff" stroke="#b9d3df" stroke-width="2"/>
+<text x="184.0" y="267.5" font-size="22" fill="#135a7a" font-weight="700" text-anchor="middle">SharePoint</text>
+<text x="184.0" y="294.5" font-size="18" fill="#4a6472" font-weight="400" text-anchor="middle">Technical PDFs</text>
+<rect x="74" y="366" width="220" height="92" rx="10" fill="#ffffff" stroke="#b9d3df" stroke-width="2"/>
+<text x="184.0" y="407.5" font-size="22" fill="#135a7a" font-weight="700" text-anchor="middle">Zendesk</text>
+<text x="184.0" y="434.5" font-size="18" fill="#4a6472" font-weight="400" text-anchor="middle">Tickets, replies</text>
+<rect x="74" y="724" width="220" height="92" rx="10" fill="#ffffff" stroke="#b9d3df" stroke-width="2"/>
+<text x="184.0" y="765.5" font-size="22" fill="#135a7a" font-weight="700" text-anchor="middle">Technician</text>
+<text x="184.0" y="792.5" font-size="18" fill="#4a6472" font-weight="400" text-anchor="middle">Reviews and decides</text>
+<rect x="370" y="226" width="484" height="92" rx="10" fill="#ffffff" stroke="#b9d3df" stroke-width="2"/>
+<text x="612.0" y="267.5" font-size="22" fill="#135a7a" font-weight="700" text-anchor="middle">Ingestion</text>
+<text x="612.0" y="294.5" font-size="18" fill="#4a6472" font-weight="400" text-anchor="middle">Graph delta · Docling · BGE-M3</text>
+<rect x="904" y="226" width="592" height="92" rx="10" fill="#ffffff" stroke="#b9d3df" stroke-width="2"/>
+<text x="1200.0" y="267.5" font-size="22" fill="#135a7a" font-weight="700" text-anchor="middle">Document index</text>
+<text x="1200.0" y="294.5" font-size="18" fill="#4a6472" font-weight="400" text-anchor="middle">PostgreSQL + pgvector + FTS</text>
+<rect x="370" y="366" width="692" height="92" rx="10" fill="#ffffff" stroke="#b9d3df" stroke-width="2"/>
+<text x="716.0" y="407.5" font-size="22" fill="#135a7a" font-weight="700" text-anchor="middle">API + job queue + router without LLM</text>
+<text x="716.0" y="434.5" font-size="18" fill="#4a6472" font-weight="400" text-anchor="middle">Signed webhook · logged business rules</text>
+<rect x="1104" y="366" width="392" height="92" rx="10" fill="#e9f2f8" stroke="#135a7a" stroke-width="2"/>
+<text x="1300.0" y="407.5" font-size="22" fill="#135a7a" font-weight="700" text-anchor="middle">Local LLM · GPU</text>
+<text x="1300.0" y="434.5" font-size="18" fill="#4a6472" font-weight="400" text-anchor="middle">Ministral 3 8B / vLLM</text>
+<rect x="370" y="510" width="265" height="84" rx="10" fill="#fcf3e4" stroke="#e6cfa6" stroke-width="2"/>
+<text x="502.5" y="547.5" font-size="22" fill="#94601a" font-weight="700" text-anchor="middle">Safety</text>
+<text x="502.5" y="574.5" font-size="18" fill="#4a6472" font-weight="400" text-anchor="middle">No draft</text>
+<rect x="657" y="510" width="265" height="84" rx="10" fill="#ffffff" stroke="#b9d3df" stroke-width="2"/>
+<text x="789.5" y="547.5" font-size="22" fill="#135a7a" font-weight="700" text-anchor="middle">N1 — Macros</text>
+<text x="789.5" y="574.5" font-size="18" fill="#4a6472" font-weight="400" text-anchor="middle">Standard replies, no LLM</text>
+<rect x="944" y="510" width="265" height="84" rx="10" fill="#ffffff" stroke="#b9d3df" stroke-width="2"/>
+<text x="1076.5" y="547.5" font-size="22" fill="#135a7a" font-weight="700" text-anchor="middle">N2 — Search</text>
+<text x="1076.5" y="574.5" font-size="18" fill="#4a6472" font-weight="400" text-anchor="middle">1 LLM call, cited sources</text>
+<rect x="1231" y="510" width="265" height="84" rx="10" fill="#e9f2f8" stroke="#135a7a" stroke-width="2"/>
+<text x="1363.5" y="547.5" font-size="22" fill="#135a7a" font-weight="700" text-anchor="middle">N3 — Agent</text>
+<text x="1363.5" y="574.5" font-size="18" fill="#4a6472" font-weight="400" text-anchor="middle">LangGraph + tools</text>
+<rect x="370" y="630" width="1126" height="50" rx="10" fill="#e9f2f8" stroke="#135a7a" stroke-width="2"/>
+<text x="933" y="662" font-size="21" fill="#135a7a" font-weight="700" text-anchor="middle">Checks without LLM: citations · numeric values · outbound filter</text>
+<rect x="370" y="724" width="360" height="92" rx="10" fill="#ffffff" stroke="#b9d3df" stroke-width="2"/>
+<text x="550.0" y="765.5" font-size="22" fill="#135a7a" font-weight="700" text-anchor="middle">Sending</text>
+<text x="550.0" y="792.5" font-size="18" fill="#4a6472" font-weight="400" text-anchor="middle">Filtered again, sent only once</text>
+<rect x="790" y="724" width="706" height="92" rx="10" fill="#e9f2f8" stroke="#135a7a" stroke-width="2"/>
+<text x="1143.0" y="765.5" font-size="22" fill="#135a7a" font-weight="700" text-anchor="middle">Mandatory human review</text>
+<text x="1143.0" y="792.5" font-size="18" fill="#4a6472" font-weight="400" text-anchor="middle">Approve, edit or reject · graph paused in the database</text>
+<path d="M294 272 L370 272" fill="none" stroke="#2f7a99" stroke-width="2" marker-end="url(#b)"/>
+<circle cx="332" cy="272" r="13" fill="#ffffff" stroke="#135a7a" stroke-width="2"/>
+<text x="332" y="278" font-size="16" fill="#135a7a" font-weight="700" text-anchor="middle">1</text>
+<path d="M854 272 L904 272" fill="none" stroke="#2f7a99" stroke-width="2" marker-end="url(#b)"/>
+<circle cx="877" cy="272" r="13" fill="#ffffff" stroke="#135a7a" stroke-width="2"/>
+<text x="877" y="278" font-size="16" fill="#135a7a" font-weight="700" text-anchor="middle">2</text>
+<path d="M294 396 L370 396" fill="none" stroke="#2f7a99" stroke-width="2" marker-end="url(#b)"/>
+<circle cx="322" cy="396" r="13" fill="#ffffff" stroke="#135a7a" stroke-width="2"/>
+<text x="322" y="402" font-size="16" fill="#135a7a" font-weight="700" text-anchor="middle">3</text>
+<path d="M983 318 L983 366" fill="none" stroke="#2f7a99" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#b)"/>
+<circle cx="983" cy="341" r="13" fill="#ffffff" stroke="#135a7a" stroke-width="2"/>
+<text x="983" y="347" font-size="16" fill="#135a7a" font-weight="700" text-anchor="middle">4</text>
+<path d="M1496 272 L1518 272 L1518 552 L1496 552" fill="none" stroke="#2f7a99" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#b)"/>
+<circle cx="1518" cy="341" r="13" fill="#ffffff" stroke="#135a7a" stroke-width="2"/>
+<text x="1518" y="347" font-size="16" fill="#135a7a" font-weight="700" text-anchor="middle">4</text>
+<path d="M716 458 L716 484" fill="none" stroke="#2f7a99" stroke-width="2"/>
+<path d="M502 484 L1300 484" fill="none" stroke="#2f7a99" stroke-width="2"/>
+<path d="M502 484 L502 510" fill="none" stroke="#94601a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M789 484 L789 510" fill="none" stroke="#2f7a99" stroke-width="2" marker-end="url(#b)"/>
+<path d="M1040 484 L1040 510" fill="none" stroke="#2f7a99" stroke-width="2" marker-end="url(#b)"/>
+<path d="M1300 484 L1300 510" fill="none" stroke="#2f7a99" stroke-width="2" marker-end="url(#b)"/>
+<path d="M1165 510 L1165 458" fill="none" stroke="#2f7a99" stroke-width="2" marker-end="url(#b)" marker-start="url(#b)"/>
+<path d="M1410 510 L1410 458" fill="none" stroke="#2f7a99" stroke-width="2" marker-end="url(#b)" marker-start="url(#b)"/>
+<circle cx="1165" cy="484" r="13" fill="#ffffff" stroke="#135a7a" stroke-width="2"/>
+<text x="1165" y="490" font-size="16" fill="#135a7a" font-weight="700" text-anchor="middle">5</text>
+<circle cx="1410" cy="484" r="13" fill="#ffffff" stroke="#135a7a" stroke-width="2"/>
+<text x="1410" y="490" font-size="16" fill="#135a7a" font-weight="700" text-anchor="middle">5</text>
+<path d="M502 594 L502 630" fill="none" stroke="#94601a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M789 594 L789 630" fill="none" stroke="#2f7a99" stroke-width="2" marker-end="url(#b)"/>
+<path d="M1076 594 L1076 630" fill="none" stroke="#2f7a99" stroke-width="2" marker-end="url(#b)"/>
+<path d="M1363 594 L1363 630" fill="none" stroke="#2f7a99" stroke-width="2" marker-end="url(#b)"/>
+<path d="M1143 680 L1143 724" fill="none" stroke="#2f7a99" stroke-width="2" marker-end="url(#b)"/>
+<path d="M184 816 L184 832 L1143 832 L1143 816" fill="none" stroke="#2f7a99" stroke-width="2" marker-end="url(#b)" marker-start="url(#b)"/>
+<circle cx="332" cy="832" r="13" fill="#ffffff" stroke="#135a7a" stroke-width="2"/>
+<text x="332" y="838" font-size="16" fill="#135a7a" font-weight="700" text-anchor="middle">6</text>
+<path d="M790 770 L730 770" fill="none" stroke="#2f7a99" stroke-width="2" marker-end="url(#b)"/>
+<path d="M370 770 L332 770 L332 432 L294 432" fill="none" stroke="#2f7a99" stroke-width="2" marker-end="url(#b)"/>
+<circle cx="332" cy="600" r="13" fill="#ffffff" stroke="#135a7a" stroke-width="2"/>
+<text x="332" y="606" font-size="16" fill="#135a7a" font-weight="700" text-anchor="middle">7</text>
+<rect x="54" y="866" width="1484" height="72" rx="6" fill="#e9f2f8" stroke="none" stroke-width="2"/>
+<text x="74" y="895" font-size="19" fill="#135a7a" font-weight="600" text-anchor="start">Stays local: LLM, embeddings, index, prompts and logs.</text>
+<text x="74" y="923" font-size="19" fill="#0f3d56" font-weight="600" text-anchor="start">Sent to Zendesk: only text that went through the outbound filter.</text>
+</svg>
