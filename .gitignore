@@ -10,3 +10,6 @@ data/corpus/
 data/benchmarks/
 data/outbox.jsonl
 models/
+
+# Secrets and local environment files
+*.pem
